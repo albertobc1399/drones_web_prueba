@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyTech Drones - Servicio Técnico y Venta de Drones</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 4L4 12v16l16 8 16-8V12L20 4z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M20 12l-8 4v8l8 4 8-4v-8l-8-4z" fill="currentColor" opacity="0.3"/>
+                    <circle cx="20" cy="20" r="3" fill="currentColor"/>
+                </svg>
+                <span>SkyTech<span class="accent">Drones</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#productos" class="nav-link">Drones</a></li>
+                <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="#testimonios" class="nav-link">Opiniones</a></li>
+                <li><a href="#contacto" class="nav-link btn-nav">Contactar</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-bg">
+            <div class="hero-particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Líderes en tecnología aérea desde 2016</div>
+            <h1>El futuro vuela con <span class="gradient-text">SkyTech Drones</span></h1>
+            <p>Servicio técnico especializado, venta de drones profesionales y formación para pilotos. Tu socio de confianza en soluciones aéreas no tripuladas.</p>
+            <div class="hero-buttons">
+                <a href="#productos" class="btn btn-primary">
+                    Ver drones
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#servicios" class="btn btn-outline">Nuestros servicios</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="2500">0</span>
+                    <span class="stat-label">Drones reparados</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="850">0</span>
+                    <span class="stat-label">Clientes satisfechos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="8">0</span>
+                    <span class="stat-label">Años de experiencia</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#servicios" aria-label="Scroll abajo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Servicios</span>
+                <h2>Soluciones completas para tu dron</h2>
+                <p>Desde reparaciones express hasta formación avanzada, cubrimos todas tus necesidades.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <path d="M18 24l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Diagnóstico gratuito</h3>
+                    <p>Evaluamos el estado de tu dron sin coste. Te proporcionamos un informe detallado con presupuesto transparente antes de cualquier intervención.</p>
+                    <a href="#contacto" class="service-link">Solicitar diagnóstico &rarr;</a>
+                </div>
+                <div class="service-card featured" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-badge">Más popular</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <path d="M17 17l14 14M31 17L17 31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Reparación express</h3>
+                    <p>Servicio de reparación en 24-48h para averías comunes. Cambio de motores, hélices, gimbal, baterías y componentes electrónicos con garantía.</p>
+                    <a href="#contacto" class="service-link">Reservar reparación &rarr;</a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="14" width="28" height="20" rx="3" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <path d="M18 22v4M24 20v6M30 18v8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Actualización firmware</h3>
+                    <p>Mantenemos tu dron al día con las últimas actualizaciones de software, calibración de sensores y optimización de vuelo.</p>
+                    <a href="#contacto" class="service-link">Actualizar ahora &rarr;</a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 10L14 18v12l10 8 10-8V18L24 10z" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <path d="M24 18v8l6 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Personalización</h3>
+                    <p>Modificaciones a medida: cámaras térmicas, sistemas de iluminación, sensores LiDAR, sistemas de suelta para agricultura y más.</p>
+                    <a href="#contacto" class="service-link">Consultar opciones &rarr;</a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <path d="M24 16v8h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Mantenimiento preventivo</h3>
+                    <p>Planes de mantenimiento periódico para alargar la vida útil de tu dron. Inspección completa, limpieza y ajuste de componentes.</p>
+                    <a href="#contacto" class="service-link">Ver planes &rarr;</a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 34l12-20 12 20H12z" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <path d="M24 22v6M24 32v1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Formación de pilotos</h3>
+                    <p>Cursos homologados para obtener tu licencia de piloto de drones (A1/A3 y A2). Formación teórica y práctica con instructores certificados.</p>
+                    <a href="#contacto" class="service-link">Inscribirme &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="productos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Catálogo</span>
+                <h2>Drones para cada necesidad</h2>
+                <p>Seleccionamos las mejores marcas y modelos para ofrecerte rendimiento y fiabilidad.</p>
+            </div>
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="profesional">Profesional</button>
+                <button class="filter-btn" data-filter="consumo">Consumo</button>
+                <button class="filter-btn" data-filter="fpv">FPV</button>
+                <button class="filter-btn" data-filter="agricultura">Agricultura</button>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-category="profesional">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="60" r="8" fill="currentColor" opacity="0.6"/>
+                                <line x1="20" y1="30" x2="45" y2="50" stroke="currentColor" stroke-width="2"/>
+                                <line x1="100" y1="30" x2="75" y2="50" stroke="currentColor" stroke-width="2"/>
+                                <line x1="20" y1="90" x2="45" y2="70" stroke="currentColor" stroke-width="2"/>
+                                <line x1="100" y1="90" x2="75" y2="70" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="20" cy="30" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="100" cy="30" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="20" cy="90" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="100" cy="90" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <rect x="45" y="50" width="30" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <span class="product-tag">Pro</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>SkyTech Phantom X4 Pro</h3>
+                        <p>Cámara 8K, sensor 1", autonomía 45 min. Ideal para cine y fotografía profesional.</p>
+                        <div class="product-specs">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg> 45 min</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg> 15 km</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg> 8K</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">2.499 &euro;</span>
+                            <a href="#contacto" class="btn btn-sm">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="consumo">
+                    <div class="product-image">
+                        <div class="product-placeholder mini">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="60" r="6" fill="currentColor" opacity="0.6"/>
+                                <line x1="30" y1="40" x2="48" y2="52" stroke="currentColor" stroke-width="2"/>
+                                <line x1="90" y1="40" x2="72" y2="52" stroke="currentColor" stroke-width="2"/>
+                                <line x1="30" y1="80" x2="48" y2="68" stroke="currentColor" stroke-width="2"/>
+                                <line x1="90" y1="80" x2="72" y2="68" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="30" cy="40" r="10" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="90" cy="40" r="10" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="30" cy="80" r="10" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="90" cy="80" r="10" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <rect x="48" y="52" width="24" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <span class="product-tag new">Nuevo</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>SkyTech Mini Air 3</h3>
+                        <p>Compacto y plegable, 249g. Cámara 4K HDR, seguimiento inteligente. Perfecto para viajes.</p>
+                        <div class="product-specs">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg> 38 min</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg> 10 km</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg> 4K</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">799 &euro;</span>
+                            <a href="#contacto" class="btn btn-sm">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="fpv">
+                    <div class="product-image">
+                        <div class="product-placeholder fpv">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="60" r="6" fill="currentColor" opacity="0.6"/>
+                                <line x1="25" y1="35" x2="48" y2="52" stroke="currentColor" stroke-width="2.5"/>
+                                <line x1="95" y1="35" x2="72" y2="52" stroke="currentColor" stroke-width="2.5"/>
+                                <line x1="25" y1="85" x2="48" y2="68" stroke="currentColor" stroke-width="2.5"/>
+                                <line x1="95" y1="85" x2="72" y2="68" stroke="currentColor" stroke-width="2.5"/>
+                                <circle cx="25" cy="35" r="11" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+                                <circle cx="95" cy="35" r="11" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+                                <circle cx="25" cy="85" r="11" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+                                <circle cx="95" cy="85" r="11" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+                                <rect x="46" y="50" width="28" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="56" cy="58" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <span class="product-tag fpv-tag">FPV</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>SkyTech Racer FPV 5"</h3>
+                        <p>Dron de carreras con gafas HD incluidas. Motor brushless 2806.5, frame de carbono y vista en primera persona.</p>
+                        <div class="product-specs">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg> 12 min</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg> 2 km</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> 140 km/h</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">1.199 &euro;</span>
+                            <a href="#contacto" class="btn btn-sm">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="agricultura">
+                    <div class="product-image">
+                        <div class="product-placeholder agri">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="55" r="10" fill="currentColor" opacity="0.6"/>
+                                <line x1="15" y1="25" x2="42" y2="45" stroke="currentColor" stroke-width="3"/>
+                                <line x1="105" y1="25" x2="78" y2="45" stroke="currentColor" stroke-width="3"/>
+                                <line x1="15" y1="85" x2="42" y2="65" stroke="currentColor" stroke-width="3"/>
+                                <line x1="105" y1="85" x2="78" y2="65" stroke="currentColor" stroke-width="3"/>
+                                <circle cx="15" cy="25" r="14" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+                                <circle cx="105" cy="25" r="14" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+                                <circle cx="15" cy="85" r="14" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+                                <circle cx="105" cy="85" r="14" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+                                <rect x="40" y="44" width="40" height="24" rx="5" stroke="currentColor" stroke-width="2"/>
+                                <rect x="45" y="68" width="30" height="14" rx="3" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <span class="product-tag agri-tag">Agro</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>SkyTech AgroSpray T60</h3>
+                        <p>Dron agrícola con tanque de 16L. Pulverización de precisión, mapeo NDVI y planificación automática de rutas.</p>
+                        <div class="product-specs">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg> 22 min</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg> 5 km</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> IP67</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">8.900 &euro;</span>
+                            <a href="#contacto" class="btn btn-sm">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="profesional">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="60" r="8" fill="currentColor" opacity="0.6"/>
+                                <line x1="20" y1="30" x2="45" y2="50" stroke="currentColor" stroke-width="2"/>
+                                <line x1="100" y1="30" x2="75" y2="50" stroke="currentColor" stroke-width="2"/>
+                                <line x1="20" y1="90" x2="45" y2="70" stroke="currentColor" stroke-width="2"/>
+                                <line x1="100" y1="90" x2="75" y2="70" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="20" cy="30" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="100" cy="30" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="20" cy="90" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="100" cy="90" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <rect x="45" y="50" width="30" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="55" cy="58" r="4" stroke="currentColor" stroke-width="1"/>
+                                <rect x="62" y="55" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1"/>
+                            </svg>
+                        </div>
+                        <span class="product-tag">Pro</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>SkyTech Surveyor M350</h3>
+                        <p>Plataforma multiuso industrial. Cámara térmica + visual, RTK integrado, resistente a lluvia y viento.</p>
+                        <div class="product-specs">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg> 55 min</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg> 20 km</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> IP55</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">5.750 &euro;</span>
+                            <a href="#contacto" class="btn btn-sm">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="consumo">
+                    <div class="product-image">
+                        <div class="product-placeholder mini">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="60" r="5" fill="currentColor" opacity="0.6"/>
+                                <line x1="35" y1="42" x2="50" y2="53" stroke="currentColor" stroke-width="1.5"/>
+                                <line x1="85" y1="42" x2="70" y2="53" stroke="currentColor" stroke-width="1.5"/>
+                                <line x1="35" y1="78" x2="50" y2="67" stroke="currentColor" stroke-width="1.5"/>
+                                <line x1="85" y1="78" x2="70" y2="67" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="35" cy="42" r="8" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="85" cy="42" r="8" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="35" cy="78" r="8" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="85" cy="78" r="8" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                                <rect x="50" y="53" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <span class="product-tag new">Nuevo</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>SkyTech Nano SE</h3>
+                        <p>El dron de bolsillo definitivo. Solo 135g, cámara estabilizada 2.7K y control por gestos. Ideal para principiantes.</p>
+                        <div class="product-specs">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg> 28 min</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg> 6 km</span>
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg> 2.7K</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">399 &euro;</span>
+                            <a href="#contacto" class="btn btn-sm">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-tag">Sobre nosotros</span>
+                    <h2>Pasión por la tecnología aérea desde 2016</h2>
+                    <p>SkyTech Drones nació en Valencia de la mano de Alejandro Ruiz y Marina Sánchez, dos ingenieros aeronáuticos apasionados por los vehículos aéreos no tripulados. Lo que comenzó como un pequeño taller de reparaciones se ha convertido en el referente nacional en servicios técnicos y venta de drones.</p>
+                    <p>Nuestro equipo de 12 técnicos certificados ha reparado más de 2.500 drones y formado a más de 300 pilotos profesionales. Somos centro autorizado de las principales marcas y contamos con un laboratorio de pruebas propio.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <div>
+                                <strong>Garantía de 2 años</strong>
+                                <span>En todas las reparaciones</span>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                            <div>
+                                <strong>Técnicos certificados</strong>
+                                <span>Formación continua del equipo</span>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <div>
+                                <strong>Sede en Valencia</strong>
+                                <span>Envíos a toda España</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-image-placeholder">
+                        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="40" y="100" width="320" height="200" rx="12" stroke="currentColor" stroke-width="2" opacity="0.15"/>
+                            <circle cx="200" cy="180" r="50" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                            <path d="M200 130v100M150 180h100" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+                            <circle cx="120" cy="130" r="25" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <circle cx="280" cy="130" r="25" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <circle cx="120" cy="230" r="25" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <circle cx="280" cy="230" r="25" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <line x1="140" y1="145" x2="175" y2="165" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <line x1="260" y1="145" x2="225" y2="165" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <line x1="140" y1="215" x2="175" y2="195" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <line x1="260" y1="215" x2="225" y2="195" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <text x="200" y="340" text-anchor="middle" fill="currentColor" font-size="14" opacity="0.4">Laboratorio SkyTech</text>
+                        </svg>
+                    </div>
+                    <div class="about-stats-floating">
+                        <div class="floating-stat">
+                            <span class="floating-number">98%</span>
+                            <span class="floating-label">Satisfacción</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonios</span>
+                <h2>Lo que dicen nuestros clientes</h2>
+                <p>Más de 850 clientes confían en nosotros para sus proyectos con drones.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p>"Llevé mi dron después de un aterrizaje forzoso y en 48 horas lo tenía como nuevo. El diagnóstico fue muy profesional y el precio justo. Totalmente recomendables."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CR</div>
+                        <div>
+                            <strong>Carlos Rodríguez</strong>
+                            <span>Fotógrafo profesional</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p>"Hice el curso de piloto A2 con ellos y la experiencia fue increíble. Los instructores son pacientes y muy profesionales. Aprobé a la primera gracias a su formación."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LM</div>
+                        <div>
+                            <strong>Laura Martínez</strong>
+                            <span>Piloto certificada A2</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p>"Compramos 5 drones AgroSpray para nuestra cooperativa y el servicio postventa es excepcional. Nos configuraron las rutas y nos formaron en el uso agrícola. Gran inversión."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JG</div>
+                        <div>
+                            <strong>Jorge García</strong>
+                            <span>Director de Cooperativa Agrícola</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-content">
+                    <h2>Envío gratuito en pedidos superiores a 500&euro;</h2>
+                    <p>Recibe tu dron en 24-48h en cualquier punto de España. Configurado, calibrado y listo para volar.</p>
+                    <a href="#contacto" class="btn btn-primary btn-lg">
+                        Hacer un pedido
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="cta-decoration">
+                    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="1" opacity="0.1"/>
+                        <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+                        <circle cx="100" cy="100" r="40" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+                        <circle cx="100" cy="100" r="20" stroke="currentColor" stroke-width="1" opacity="0.25"/>
+                        <circle cx="100" cy="100" r="5" fill="currentColor" opacity="0.3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag">Contacto</span>
+                    <h2>Hablemos de tu proyecto</h2>
+                    <p>Ya sea para una reparación, una compra o una consulta, estamos aquí para ayudarte. Respuesta en menos de 2 horas en horario laboral.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <div>
+                                <strong>Dirección</strong>
+                                <span>Calle de la Innovación, 42<br>46022 Valencia, España</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <span>+34 960 123 456</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                            <div>
+                                <strong>Email</strong>
+                                <span>info@skytechdrones.es</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            <div>
+                                <strong>Horario</strong>
+                                <span>Lunes a Viernes: 9:00 - 19:00<br>Sábados: 10:00 - 14:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+34 600 000 000">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <select id="subject" name="subject" required>
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="reparacion">Reparación</option>
+                                <option value="compra">Compra de dron</option>
+                                <option value="formacion">Formación / Cursos</option>
+                                <option value="empresa">Soluciones para empresa</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg full-width">
+                            Enviar mensaje
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#inicio" class="nav-logo">
+                        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4L4 12v16l16 8 16-8V12L20 4z" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="M20 12l-8 4v8l8 4 8-4v-8l-8-4z" fill="currentColor" opacity="0.3"/>
+                            <circle cx="20" cy="20" r="3" fill="currentColor"/>
+                        </svg>
+                        <span>SkyTech<span class="accent">Drones</span></span>
+                    </a>
+                    <p>Tu socio de confianza en tecnología aérea. Venta, reparación y formación de drones desde 2016.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#servicios">Reparación</a></li>
+                        <li><a href="#servicios">Mantenimiento</a></li>
+                        <li><a href="#servicios">Formación</a></li>
+                        <li><a href="#servicios">Personalización</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#nosotros">Sobre nosotros</a></li>
+                        <li><a href="#testimonios">Opiniones</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Aviso legal</a></li>
+                        <li><a href="#">Política de privacidad</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Condiciones de venta</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkyTech Drones S.L. Todos los derechos reservados. CIF: B-98765432</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/><path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="#" aria-label="X / Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
