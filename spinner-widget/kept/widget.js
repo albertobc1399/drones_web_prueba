@@ -49,8 +49,9 @@ const spinner = (ctx, D) => ZStack({ width: D, height: D },
     Circle({ fill: CAP, width: 0.3 * D, height: 0.3 * D }))));
 
 const todayOf = ctx => dayOf(ctx.now, ctx.timeZone);
-const fmt = (ctx, n) => new Intl.NumberFormat(ctx.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
 const big = (ctx, n) => new Intl.NumberFormat(ctx.locale, { notation: n >= 10000 ? "compact" : "standard", maximumFractionDigits: 1 }).format(n);
+const bestDay = ctx => ctx.state.bestDay ?? Math.max(0, ...Object.values(ctx.state.days));   // older versions kept no bestDay: take it from the log
+const streak = (markOf, today) => { if (markOf(today) === false) return 0; let n = 0; for (let day = markOf(today) ? today : today - 1; markOf(day) && n < 3660; day--) n++; return n; };
 const giros = n => (n === 1 ? " giro" : " giros");
 
 const week = (ctx, h, labels) => { const today = todayOf(ctx), days = Array.from({ length: 7 }, (_, i) => today - 6 + i), vals = days.map(d => ctx.state.days[d] || 0), max = Math.max(1, ...vals), w = 10;
@@ -59,29 +60,29 @@ const week = (ctx, h, labels) => { const today = todayOf(ctx), days = Array.from
     ZStack({ align: "bottom", width: w, height: h }, Capsule({ fill: vals[i] > 0 || d === today ? ACCENT : INK25, width: w, height: Math.max(w, vals[i] / max * h) })),
     labels ? t(sayDay(d, ctx.locale, { weekday: "narrow" }), 13, d === today ? "semibold" : "regular", { color: d === today ? INK : { color: INK, opacity: 0.6 } }) : null)))); };
 const lines = ctx => { const s = ctx.state;
-  return [second("Total " + big(ctx, s.total) + giros(s.total), 13, { contentTransition: "numericText" }), second(s.best ? "Récord " + fmt(ctx, s.best) + " vueltas" : "Récord —", 13)]; };
+  return [second("Total " + big(ctx, s.total) + giros(s.total), 13, { contentTransition: "numericText" }), second("Mejor día " + bestDay(ctx) + giros(bestDay(ctx)), 13, { contentTransition: "numericText" })]; };
 const stacked = ctx => { const s = ctx.state;
   return [VStack({ align: "leading", spacing: 2 }, second("Total", 13), t(big(ctx, s.total) + giros(s.total), 15, "semibold", { minScale: 0.8, contentTransition: "numericText" })),
-    VStack({ align: "leading", spacing: 2 }, second("Récord", 13), t(s.best ? fmt(ctx, s.best) + " vueltas" : "—", 15, "semibold", { minScale: 0.8 }))]; };
+    VStack({ align: "leading", spacing: 2 }, second("Mejor día", 13), t(bestDay(ctx) + giros(bestDay(ctx)), 15, "semibold", { minScale: 0.8, contentTransition: "numericText" }))]; };
 const hero = ctx => { const n = ctx.state.days[todayOf(ctx)] || 0;
   return VStack({ align: "leading", spacing: 2 }, second("Giros hoy", 15), t(n, 34, "bold", { contentTransition: "numericText", accentable: true })); };
 const stats = ctx => HStack({ align: "bottom", height: 61, maxWidth: "infinity" }, hero(ctx), Spacer({ minLength: 8 }), VStack({ align: "trailing", spacing: 4 }, lines(ctx)));
-const recent = ctx => { const r = ctx.state.recent;
-  return box({ maxWidth: "infinity", height: 72, margin: { horizontal: -4, bottom: -4 }, cornerRadius: "concentric" }, second("Últimos giros", 15),
-    r.length ? HStack({ spacing: 12 }, r.map((v, i) => t(fmt(ctx, v), 20, i === 0 ? "bold" : "regular", { color: i === 0 ? INK : { color: INK, opacity: 0.7 } }))) : t("Aún ninguno", 20, "semibold")); };
+const recent = ctx => { const n = streak(d => ctx.state.days[d] > 0 || undefined, todayOf(ctx));
+  return box({ maxWidth: "infinity", height: 72, margin: { horizontal: -4, bottom: -4 }, cornerRadius: "concentric" }, second("Racha", 15),
+    t(n + (n === 1 ? " día seguido" : " días seguidos"), 20, "bold", { contentTransition: "numericText" })); };
 
 widget = {
   layout: 2,
-  initialState: { angle: 0, days: {}, total: 0, best: 0, recent: [] },
+  initialState: { angle: 0, days: {}, total: 0, bestDay: null },   // bestDay: most spins in 1 day
   refreshMinutes: 720,
   timeline(ctx) { return midnights(ctx.now); },
   actions: {
     spin(ctx) { const s = ctx.state, today = todayOf(ctx), roll = dice((ctx.now + s.total * 7919) % 2147483646 + 1);
-      roll(); roll(); const turns = Math.round((6 + roll() * 3.9) * 10) / 10;   // 6.0 to 9.9 turns (1 digit keeps the rows of numbers in their room) in the 2 s spin: faster would strobe on a 3-lobe shape, a new strength at each tap
+      roll(); roll(); const turns = Math.round((6 + roll() * 3.9) * 10) / 10;   // 6.0 to 9.9 turns in the 2 s spin: faster would strobe on a 3-lobe shape, a new strength at each tap
       s.angle = Math.round(s.angle + turns * 360);   // always forward, so the animation spins one way
       s.days[today] = (s.days[today] || 0) + 1;
-      for (const k of Object.keys(s.days)) if (+k < today - 60) delete s.days[k];
-      s.total += 1; s.best = Math.max(s.best, turns); s.recent = [turns, ...s.recent].slice(0, 5); },
+      for (const k of Object.keys(s.days)) if (+k < today - 400) delete s.days[k];
+      s.total += 1; s.bestDay = Math.max(bestDay(ctx), s.days[today]); },
   },
   extraWide: ctx => widget.render(ctx),
   render(ctx) { const f = ctx.family, W = ctx.width, H = ctx.height, s = ctx.state, n = s.days[todayOf(ctx)] || 0, root = { ...base, design: "rounded" };
@@ -92,7 +93,7 @@ widget = {
         VStack({ align: "leading", spacing: 0, ...FULL, frameAlign: "leading" },
           second("Giros hoy", 15), t(n, 34, "bold", { contentTransition: "numericText", accentable: true }), Spacer({ minLength: 4 }),
           week(ctx, 28, false), Spacer({ minLength: 4 }),
-          t(s.best ? "Récord " + fmt(ctx, s.best) + " vueltas" : "Récord —", 13, "regular", { color: P("#14203DB8", "#EEF2FF9E") }))); }
+          t("Mejor día " + bestDay(ctx) + giros(bestDay(ctx)), 13, "regular", { color: P("#14203DB8", "#EEF2FF9E") }))); }
     if (f === "extraWide") { const cw = (W - 40 - 32) / 2, D = Math.min(cw, H - 40);
       return HStack({ ...root, spacing: 32 },
         VStack({ width: cw, maxHeight: "infinity" }, spinner(ctx, D)),
