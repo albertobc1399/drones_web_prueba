@@ -1,1 +1,26 @@
-{"skill": "48b56b1a.cff07ea3", "harness": "1.1", "name": "Finger Spinner", "prompt": "Un widget que simule el funcionamiento de un finger spinner y que sea interactivo: cuando toque en el centro se pone a girar", "look": {"level": 4, "style": "Steel bearing", "idea": "Un spinner que gira al tocarlo y cuenta tus giros", "hero": "el spinner de tres brazos, grande, que gira al tocarlo", "archetype": "picture", "palette": "rosa plano con tinta granate y rodamientos rosa claro; granate oscuro con tinta clara en modo oscuro", "type": "rounded"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "skill": "48b56b1a.106afdfe",
+ "harness": "1.1",
+ "name": "Fidget Spinner",
+ "prompt": "Un widget que simule el funcionamiento de un fidget spinner y que sea interactivo: cuando toque en el centro se pone a girar. Que se parezca a un spinner azul de tres brazos con rodamientos negros",
+ "look": {
+  "level": 4,
+  "style": "Steel bearing",
+  "idea": "Un spinner que gira al tocarlo y cuenta tus giros",
+  "hero": "el spinner de tres brazos, grande, que gira al tocarlo",
+  "archetype": "picture",
+  "palette": "spinner azul con rodamientos negros sobre azul cielo muy claro, tinta azul marino; azul marino profundo en modo oscuro",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

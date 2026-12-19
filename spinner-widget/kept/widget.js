@@ -12,8 +12,9 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light
     box: (o, ...kids) => VStack({ align: "leading", spacing: 6, padding: 12, background: well, cornerRadius: 16, ...o }, kids),
     root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, lineGap: 3, padding: 4, ...FULL } }; };
 const P = (light, dark) => ({ light, dark }), LEFT = { maxWidth: "infinity", frameAlign: "leading" };
-const INK = P("#331123", "#FFECF4"), WELL = P("#FFA3CF", "#53223B"), ACCENT = P("#800953", "#FFA9D2"), INK25 = { color: INK, opacity: 0.25 };
-const { t, second, box, root: base } = system({ ground: P("#FFBFDC", "#3E162B"), well: WELL, ink: INK, gray: P("#331123BF", "#FFECF4B8"), accent: ACCENT, muted: P("#331123B8", "#FFECF49E") });
+const INK = P("#14203D", "#EEF2FF"), WELL = P("#DCE5F7", "#212B45"), ACCENT = P("#2E5BD8", "#8FB0FF"), INK25 = { color: INK, opacity: 0.25 };
+const BLUE = P("#2E5BD8", "#2F5AD0"), CAP = P("#4670E2", "#466CDA"), STEEL = "#15171C", RIM = "#454B59";   // the toy in the photo: blue body, black bearings
+const { t, second, box, root: base } = system({ ground: P("#EEF3FC", "#121A2E"), well: WELL, ink: INK, gray: P("#14203DBF", "#EEF2FFB8"), accent: ACCENT, muted: P("#14203DB8", "#EEF2FF9E") });
 
 // dates, from start.js
 const DAY = 86400000;
@@ -35,17 +36,17 @@ const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 // the spinner: 3 lobes and a hub as ONE Path, bearings on top
 const ANG = [-90, 30, 150].map(a => a * Math.PI / 180);
 const PTS = ANG.map(a => [0.5 + 0.31 * Math.cos(a), 0.5 + 0.31 * Math.sin(a)]);
-const BODY = (() => { const d = [["M", ...PTS[0]]];
-  for (let i = 0; i < 3; i++) { const a = ANG[i] + Math.PI / 3; d.push(["Q", 0.5 + 0.2 * Math.cos(a), 0.5 + 0.2 * Math.sin(a), ...PTS[(i + 1) % 3]]); }
-  d.push(["Z"]);
-  for (const [x, y, r] of [...PTS.map(p => [...p, 0.18]), [0.5, 0.5, 0.2]]) d.push(["M", x + r, y], ["A", x, y, r, 0, 360], ["Z"]);
+const BODY = (() => { const d = [];
+  for (const [x, y, r] of [...PTS.map(p => [...p, 0.185]), [0.5, 0.5, 0.22]]) d.push(["M", x + r, y], ["A", x, y, r, 0, 360], ["Z"]);
+  for (const [x, y] of PTS) d.push(["M", x + 0.085, y], ["A", x, y, 0.085, 360, 0], ["Z"]);   // the open hole of each bearing, drawn the other way: a cut-out
   return d; })();
-const bearing = (D, x, y, size) => ZStack({ offset: { x: (x - 0.5) * D, y: (y - 0.5) * D } }, Circle({ fill: WELL, width: size * D, height: size * D }), Circle({ fill: ACCENT, width: size * 0.38 * D, height: size * 0.38 * D }));
+const ring = (r1, r2) => PTS.flatMap(([x, y]) => [["M", x + r2, y], ["A", x, y, r2, 0, 360], ["Z"], ["M", x + r1, y], ["A", x, y, r1, 360, 0], ["Z"]]);   // 3 flat rings as ONE Path
+const RINGS = ring(0.085, 0.14), RIMS = ring(0.094, 0.1);
 const spinner = (ctx, D) => ZStack({ width: D, height: D },
   ZStack({ width: D, height: D, rotation: ctx.state.angle, animation: { curve: "easeOut", duration: 2, value: ctx.state.angle } },
-    Path({ d: BODY, fill: INK, width: D, height: D, label: "Spinner" }), ...PTS.map(([x, y]) => bearing(D, x, y, 0.22))),
+    Path({ d: BODY, fill: BLUE, width: D, height: D, label: "Fidget spinner" }), Path({ d: RINGS, fill: STEEL, width: D, height: D }), Path({ d: RIMS, fill: RIM, width: D, height: D })),
   Button({ action: "spin", style: "plain" }, ZStack({ width: Math.max(32, 0.34 * D), height: Math.max(32, 0.34 * D), label: "Girar el spinner" },
-    Circle({ fill: WELL, width: 0.3 * D, height: 0.3 * D }), Circle({ fill: ACCENT, width: 0.11 * D, height: 0.11 * D }))));
+    Circle({ fill: CAP, width: 0.3 * D, height: 0.3 * D }))));
 
 const todayOf = ctx => dayOf(ctx.now, ctx.timeZone);
 const fmt = (ctx, n) => new Intl.NumberFormat(ctx.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
@@ -91,7 +92,7 @@ widget = {
         VStack({ align: "leading", spacing: 0, ...FULL, frameAlign: "leading" },
           second("Giros hoy", 15), t(n, 34, "bold", { contentTransition: "numericText", accentable: true }), Spacer({ minLength: 4 }),
           week(ctx, 28, false), Spacer({ minLength: 4 }),
-          t(s.best ? "Récord " + fmt(ctx, s.best) + " vueltas" : "Récord —", 13, "regular", { color: P("#331123B8", "#FFECF49E") }))); }
+          t(s.best ? "Récord " + fmt(ctx, s.best) + " vueltas" : "Récord —", 13, "regular", { color: P("#14203DB8", "#EEF2FF9E") }))); }
     if (f === "extraWide") { const cw = (W - 40 - 32) / 2, D = Math.min(cw, H - 40);
       return HStack({ ...root, spacing: 32 },
         VStack({ width: cw, maxHeight: "infinity" }, spinner(ctx, D)),
