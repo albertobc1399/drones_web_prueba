@@ -77,7 +77,7 @@ widget = {
   timeline(ctx) { return midnights(ctx.now); },
   actions: {
     spin(ctx) { const s = ctx.state, today = todayOf(ctx), roll = dice((ctx.now + s.total * 7919) % 2147483646 + 1);
-      roll(); roll(); const turns = Math.round((3 + roll() * 2.2) * 10) / 10;   // 3.0 to 5.2 turns, a new strength at each tap
+      roll(); roll(); const turns = Math.round((6 + roll() * 3.9) * 10) / 10;   // 6.0 to 9.9 turns (1 digit keeps the rows of numbers in their room) in the 2 s spin: faster would strobe on a 3-lobe shape, a new strength at each tap
       s.angle = Math.round(s.angle + turns * 360);   // always forward, so the animation spins one way
       s.days[today] = (s.days[today] || 0) + 1;
       for (const k of Object.keys(s.days)) if (+k < today - 60) delete s.days[k];
